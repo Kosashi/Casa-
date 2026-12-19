@@ -1,0 +1,8 @@
+{
+  "appId": "com.casafrutiger.aero",
+  "appName": "Casa Frutiger Aero",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#2fb6ee"
+  }
+}
