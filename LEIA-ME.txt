@@ -1,0 +1,75 @@
+CASA FRUTIGER AERO - COMO JOGAR SEM SITE
+=========================================
+
+O jogo precisa de um arquivo chamado three.min.js (a biblioteca 3D). Sem ele e sem
+internet, a tela fica vazia. Cada caminho abaixo resolve isso de um jeito.
+
+
+CAMINHO 1 - APK PARA ANDROID (nao precisa de computador)
+---------------------------------------------------------
+O APK e gerado de graça pelo GitHub. O GitHub baixa o three.js sozinho.
+
+1) Crie uma conta gratuita em github.com e entre.
+2) Crie um repositorio novo (botao "+" > New repository). Nome: casa-frutiger.
+   Marque "Private" (so voce ve). Crie.
+3) Na pagina do repositorio: "Add file" > "Upload files" e envie ESTES 8 arquivos:
+      jogo.parte1
+      jogo.parte2
+      jogo.parte3
+      jogo.parte4
+      jogo.parte5
+      jogo.parte6           (o jogo foi dividido em 6 partes de ~9 MB porque o site
+                             do GitHub recusa arquivos grandes; o GitHub junta
+                             as partes sozinho na hora de gerar o APK)
+      package.json
+      capacitor.config.json
+   Clique em "Commit changes".
+   IMPORTANTE: nao renomeie as partes e envie as 6 (se ficar alguma parte antiga, o jogo nao abre). Nao envie o jogo inteiro (.html).
+4) "Add file" > "Create new file". No campo do nome digite EXATAMENTE:
+      .github/workflows/gerar-apk.yml
+   (ao digitar as barras, o site cria as pastas sozinho).
+   Abra o arquivo gerar-apk.yml deste kit, copie TUDO e cole no editor. "Commit changes".
+5) Va na aba "Actions". Clique em "Gerar APK" > "Run workflow" > "Run workflow".
+   Espere de 5 a 10 minutos (bolinha amarela vira verde).
+6) Clique na execucao concluida. Em "Artifacts", baixe "CasaFrutigerAero-APK".
+   Descompacte o .zip: dentro esta o app-debug.apk.
+7) Toque no APK para instalar. O Android vai pedir para permitir "instalar apps
+   desconhecidos" para o navegador ou gerenciador de arquivos: permita.
+
+Depois de instalado, funciona sem internet. O progresso (luzes, diario do Observar,
+canal da TV) fica salvo no proprio app.
+Se atualizar o jogo no futuro: troque as 6 partes (jogo.parte1 ate jogo.parte6) no repositorio e rode o
+"Gerar APK" de novo. Se a execucao ficar vermelha, copie o texto do erro e mande
+para mim.
+Observacao: e um APK de teste (debug), assinado com chave padrao. Serve para uso
+pessoal; para publicar na Play Store seria preciso assinar de outro jeito.
+
+
+CAMINHO 2 - ATALHO NO WINDOWS (launcher)
+-----------------------------------------
+1) Crie uma pasta, por exemplo C:\Jogos\CasaFrutiger.
+2) Coloque nela: Casa_Frutiger_Aero_v4.html (o jogo inteiro, enviado separado) e Jogar_no_PC_Windows.bat (deste kit).
+3) Baixe o three.min.js: abra o link abaixo, clique com o botao direito > "Salvar como",
+   nome three.min.js, na MESMA pasta:
+      https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+4) De dois cliques em Jogar_no_PC_Windows.bat. O jogo abre em janela propria, em tela
+   cheia (F11 sai). Para ter um icone na area de trabalho: botao direito no .bat >
+   "Enviar para" > "Area de trabalho (criar atalho)".
+Se o Windows avisar sobre o arquivo, clique em "Mais informacoes" > "Executar assim mesmo".
+
+
+CAMINHO 3 - O MAIS RAPIDO NO CELULAR, SEM APK
+----------------------------------------------
+Abrir o .html direto pelo gerenciador de arquivos do Android costuma NAO carregar o
+three.min.js ao lado (o Android entrega o arquivo de um jeito que nao enxerga os
+vizinhos). Por isso o APK (caminho 1) e o jeito confiavel no celular.
+
+
+DICAS
+-----
+- Tecla C (no sofa da TV): muda de canal.  Tecla O: modo Observar.  Tecla E: interagir.
+- O jogo e pesado por causa da musica embutida (~40 MB). Isso e normal.
+
+
+NOTA: o botao "Fechar o jogo" do menu fecha o app no Android (usa o plugin @capacitor/app, ja incluido).
+No PC/navegador, ele tenta fechar a janela; se o navegador nao deixar, mostra uma tela de despedida e voce fecha a aba.
